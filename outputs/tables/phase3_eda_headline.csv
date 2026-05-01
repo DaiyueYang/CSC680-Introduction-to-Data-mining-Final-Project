@@ -1,0 +1,12 @@
+,value
+cleaned_rows,797677
+valid_purchase_rows,776589
+cancellation_rows,18220
+admin_rows,3526
+unique_invoices (all),44731
+unique_invoices (valid),36604
+unique_customers,5852
+unique_products (valid),4622
+date_min,2009-12-01 07:45:00
+date_max,2011-12-09 12:50:00
+total_valid_revenue,17068808.72

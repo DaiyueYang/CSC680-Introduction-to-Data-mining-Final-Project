@@ -1,0 +1,27 @@
+set,feature,policy,mean_scaled,std_scaled,min_scaled,max_scaled
+A,recency_days,scale only,-0.0,1.0,-0.9579,2.5816
+A,frequency,"log1p + winsor(1,99) + scale",-0.0,1.0,-1.0772,2.9303
+A,monetary,"log1p + winsor(1,99) + scale",0.0,1.0,-2.2214,2.584
+B,recency_days,scale only,-0.0,1.0,-0.9579,2.5816
+B,frequency,"log1p + winsor(1,99) + scale",-0.0,1.0,-1.0772,2.9303
+B,monetary,"log1p + winsor(1,99) + scale",0.0,1.0,-2.2214,2.584
+B,avg_order_value,"log1p + winsor(1,99) + scale",-0.0,1.0,-2.8582,2.8305
+B,avg_basket_size,"log1p + winsor(1,99) + scale",0.0,1.0,-3.0344,2.6227
+B,unique_products,"log1p + winsor(1,99) + scale",0.0,1.0,-2.5621,2.048
+B,active_months,log1p + scale,0.0,1.0,-1.079,2.7144
+B,tenure_days,scale only,0.0,1.0,-1.0579,1.7973
+B,avg_interpurchase_days,"log1p + winsor(1,99) + scale",0.0,1.0,-2.5177,1.7694
+C,recency_days,scale only,-0.0,1.0,-0.9579,2.5816
+C,frequency,"log1p + winsor(1,99) + scale",-0.0,1.0,-1.0772,2.9303
+C,monetary,"log1p + winsor(1,99) + scale",0.0,1.0,-2.2214,2.584
+C,avg_order_value,"log1p + winsor(1,99) + scale",-0.0,1.0,-2.8582,2.8305
+C,avg_basket_size,"log1p + winsor(1,99) + scale",0.0,1.0,-3.0344,2.6227
+C,unique_products,"log1p + winsor(1,99) + scale",0.0,1.0,-2.5621,2.048
+C,active_months,log1p + scale,0.0,1.0,-1.079,2.7144
+C,tenure_days,scale only,0.0,1.0,-1.0579,1.7973
+C,avg_interpurchase_days,"log1p + winsor(1,99) + scale",0.0,1.0,-2.5177,1.7694
+C,cancel_count,"log1p + winsor(1,99) + scale",-0.0,1.0,-0.7098,3.2104
+C,cancelled_revenue,"log1p + winsor(1,99) + scale",0.0,1.0,-0.7756,2.6891
+C,return_rate_rows,scale only,0.0,1.0,-0.4146,10.3991
+C,return_rate_value,scale only,0.0,1.0,-0.3527,11.3268
+C,is_uk,scale only,-0.0,1.0,-3.2089,0.3116

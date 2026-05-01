@@ -1,0 +1,99 @@
+
+========================================================================
+1. LOAD RAW DATASET
+========================================================================
+file:   E:\680final project\data\raw\online_retail_II.xlsx
+sheets: ['Year 2009-2010', 'Year 2010-2011']
+loaded rows: 1,067,371
+
+========================================================================
+2. SHAPE
+========================================================================
+rows x cols: (1067371, 9)
+
+========================================================================
+3. COLUMN NAMES
+========================================================================
+  [0] 'Invoice'
+  [1] 'StockCode'
+  [2] 'Description'
+  [3] 'Quantity'
+  [4] 'InvoiceDate'
+  [5] 'Price'
+  [6] 'Customer ID'
+  [7] 'Country'
+  [8] 'source_sheet'
+
+========================================================================
+4. DATA TYPES
+========================================================================
+Invoice                 object
+StockCode               object
+Description             object
+Quantity                 int64
+InvoiceDate     datetime64[us]
+Price                  float64
+Customer ID            float64
+Country                    str
+source_sheet               str
+
+========================================================================
+5. SAMPLE ROWS (head 5 + tail 3 + random 3)
+========================================================================
+-- head(5) --
+  Invoice StockCode                          Description  Quantity         InvoiceDate  Price  Customer ID         Country    source_sheet
+0  489434     85048  15CM CHRISTMAS GLASS BALL 20 LIGHTS        12 2009-12-01 07:45:00   6.95      13085.0  United Kingdom  Year 2009-2010
+1  489434    79323P                   PINK CHERRY LIGHTS        12 2009-12-01 07:45:00   6.75      13085.0  United Kingdom  Year 2009-2010
+2  489434    79323W                  WHITE CHERRY LIGHTS        12 2009-12-01 07:45:00   6.75      13085.0  United Kingdom  Year 2009-2010
+3  489434     22041         RECORD FRAME 7" SINGLE SIZE         48 2009-12-01 07:45:00   2.10      13085.0  United Kingdom  Year 2009-2010
+4  489434     21232       STRAWBERRY CERAMIC TRINKET BOX        24 2009-12-01 07:45:00   1.25      13085.0  United Kingdom  Year 2009-2010
+
+-- tail(3) --
+        Invoice StockCode                      Description  Quantity         InvoiceDate  Price  Customer ID Country    source_sheet
+1067368  581587     23255  CHILDRENS CUTLERY CIRCUS PARADE         4 2011-12-09 12:50:00   4.15      12680.0  France  Year 2010-2011
+1067369  581587     22138    BAKING SET 9 PIECE RETROSPOT          3 2011-12-09 12:50:00   4.95      12680.0  France  Year 2010-2011
+1067370  581587      POST                          POSTAGE         1 2011-12-09 12:50:00  18.00      12680.0  France  Year 2010-2011
+
+-- random 3 (seed=42) --
+       Invoice StockCode                    Description  Quantity         InvoiceDate  Price  Customer ID         Country    source_sheet
+455941  532657     21314  SMALL GLASS HEART TRINKET POT        12 2010-11-14 11:10:00   2.10      14562.0  United Kingdom  Year 2009-2010
+826291  563214     22383         LUNCH BAG SUKI DESIGN          2 2011-08-14 12:56:00   1.65      16370.0  United Kingdom  Year 2010-2011
+191636  507597     22561    WOODEN SCHOOL COLOURING SET        12 2010-05-10 13:21:00   1.65      17700.0  United Kingdom  Year 2009-2010
+
+========================================================================
+6. MISSING VALUES BY COLUMN
+========================================================================
+              n_missing  pct_missing
+Customer ID      243007        22.77
+Description        4382         0.41
+Invoice               0         0.00
+Quantity              0         0.00
+StockCode             0         0.00
+InvoiceDate           0         0.00
+Price                 0         0.00
+Country               0         0.00
+source_sheet          0         0.00
+
+========================================================================
+7. DUPLICATED ROWS
+========================================================================
+exact duplicates (incl. source_sheet tag): 12,133
+exact duplicates (ignoring source_sheet):  34,335
+
+========================================================================
+8. CANDIDATE KEY COLUMNS (uniqueness profile)
+========================================================================
+     column          dtype  n_unique  n_missing                             example
+    Invoice         object     53628          0                              489434
+  StockCode         object      5305          0                               85048
+Description         object      5698       4382 15CM CHRISTMAS GLASS BALL 20 LIGHTS
+   Quantity          int64      1057          0                                  12
+InvoiceDate datetime64[us]     47635          0                 2009-12-01 07:45:00
+      Price        float64      2807          0                                6.95
+Customer ID        float64      5942     243007                             13085.0
+    Country            str        43          0                      United Kingdom
+
+composite-key uniqueness:
+  (Invoice)                               unique rows: 53,628
+  (Invoice, StockCode)                    unique rows: 1,021,424
+  (Invoice, StockCode, Quantity, Price)   unique rows: 1,033,032

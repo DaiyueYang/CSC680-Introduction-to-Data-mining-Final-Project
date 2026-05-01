@@ -1,0 +1,7 @@
+step,rule,rows_before,rows_removed,rows_after,pct_removed
+1,0. initial load (both sheets merged),1067371,0,1067371,0.0
+2,1. drop exact duplicates on source columns,1067371,34335,1033036,3.217
+3,2. drop invoice prefix 'A' (bad-debt adjustments),1033036,6,1033030,0.001
+4,3. drop null Customer ID,1033030,235145,797885,22.763
+5,4. drop negative Quantity without 'C' prefix,797885,0,797885,0.0
+6,5. drop customers with zero valid purchases,797885,208,797677,0.026

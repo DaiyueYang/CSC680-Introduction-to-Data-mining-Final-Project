@@ -1,0 +1,15 @@
+feature,policy,in_set_A,in_set_B,in_set_C
+active_months,log1p + scale,False,True,True
+avg_basket_size,"log1p + winsor(1,99) + scale",False,True,True
+avg_interpurchase_days,"log1p + winsor(1,99) + scale",False,True,True
+avg_order_value,"log1p + winsor(1,99) + scale",False,True,True
+cancel_count,"log1p + winsor(1,99) + scale",False,False,True
+cancelled_revenue,"log1p + winsor(1,99) + scale",False,False,True
+frequency,"log1p + winsor(1,99) + scale",True,True,True
+is_uk,scale only,False,False,True
+monetary,"log1p + winsor(1,99) + scale",True,True,True
+recency_days,scale only,True,True,True
+return_rate_rows,scale only,False,False,True
+return_rate_value,scale only,False,False,True
+tenure_days,scale only,False,True,True
+unique_products,"log1p + winsor(1,99) + scale",False,True,True

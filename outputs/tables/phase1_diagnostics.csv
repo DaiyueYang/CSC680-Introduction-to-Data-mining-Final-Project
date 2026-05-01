@@ -1,0 +1,18 @@
+issue,n_rows,pct,note
+missing_customer_id,243007,22.767,customer-level analysis impossible
+missing_description,4382,0.411,mostly admin / damaged items
+quantity_negative,22950,2.15,returns/cancellations
+quantity_zero,0,0.0,no-op line
+price_negative,5,0.0,adjustments / errors
+price_zero,6202,0.581,free items / samples
+invoice_cancellation_C,19494,1.826,returns to be modeled separately
+invoice_adjustment_A,6,0.001,too few to keep
+admin_stockcode_blacklist,5808,0.544,not product
+stockcode_non_product_pattern,10739,1.006,"needs manual review, includes admin codes"
+quantity_abs_ge_10000,15,0.001,outliers
+price_abs_ge_1000,250,0.023,outliers
+negative_revenue_no_cancel_flag,5,0.0,data errors not attributable to C prefix
+duplicate_rows_full,12133,1.137,within-sheet exact duplicates
+duplicate_rows_source_cols,34335,3.217,includes ~sheet-overlap duplicates
+date_is_nat,0,0.0,
+date_out_of_expected_range,0,0.0,

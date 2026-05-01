@@ -1,0 +1,57 @@
+# ---- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# ---- Virtual environments -------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---- Environment / secrets ------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---- Jupyter / IPython ----------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# ---- Editors / IDE --------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- OS files -------------------------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---- Test / coverage / tooling caches -------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Project-specific stdout captures -------------------------------------
+# Phase scripts write human-readable CSVs as their canonical outputs; any
+# tee'd stdout file is redundant and should not be committed.
+outputs/tables/phase*_run.txt

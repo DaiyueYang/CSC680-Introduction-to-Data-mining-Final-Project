@@ -1,0 +1,16 @@
+check,pass
+customer_count_matches_universe,True
+customer_id_unique,True
+no_nulls,True
+recency_non_negative,True
+frequency_at_least_one,True
+monetary_strictly_positive,True
+tenure_non_negative,True
+avg_order_value_positive,True
+avg_basket_size_positive,True
+avg_interpurchase_non_negative,True
+cancel_count_non_negative,True
+cancelled_revenue_non_negative,True
+return_rate_rows_in_01,True
+return_rate_value_in_01,True
+is_uk_binary,True

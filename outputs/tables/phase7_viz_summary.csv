@@ -1,0 +1,4 @@
+finalist,set,method,k,pc1_var,pc2_var,pc1_pc2_var,cluster_sizes
+F1,A,kmeans,3,0.7492,0.2031,0.9522,"[1820, 1732, 2300]"
+F2,A,hclust,3,0.7492,0.2031,0.9522,"[2124, 1104, 2624]"
+F3,B,kmeans,2,0.5723,0.1893,0.7616,"[2645, 3207]"

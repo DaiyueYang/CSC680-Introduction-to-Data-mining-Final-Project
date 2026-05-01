@@ -1,0 +1,221 @@
+
+==============================================================================
+LOADED
+==============================================================================
+rows: 1,067,371
+
+==============================================================================
+1. MISSING Customer ID
+==============================================================================
+rows missing Customer ID: 243,007 (22.77%)
+
+==============================================================================
+2. MISSING Description
+==============================================================================
+rows missing Description: 4,382 (0.41%)
+
+StockCodes of rows with no Description (top 10):
+StockCode
+22139    12
+84990    12
+79321    11
+35965    11
+22950    10
+23084    10
+22087     9
+22084     9
+71477     8
+37461     8
+Name: count, dtype: int64
+
+rows missing both Description AND Customer ID: 4,382
+
+==============================================================================
+3. NEGATIVE Quantity
+==============================================================================
+Quantity < 0 : 22,950 (2.15%)
+Quantity == 0: 0 (0.00%)
+Quantity min / max: -80995 / 80995
+
+sample negative-quantity rows:
+     Invoice StockCode                    Description  Quantity         InvoiceDate  Price  Customer ID    Country    source_sheet
+178  C489449     22087       PAPER BUNTING WHITE LACE       -12 2009-12-01 10:33:00   2.95      16321.0  Australia  Year 2009-2010
+179  C489449    85206A   CREAM FELT EASTER EGG BASKET        -6 2009-12-01 10:33:00   1.65      16321.0  Australia  Year 2009-2010
+180  C489449     21895  POTTING SHED SOW 'N' GROW SET        -4 2009-12-01 10:33:00   4.25      16321.0  Australia  Year 2009-2010
+181  C489449     21896             POTTING SHED TWINE        -6 2009-12-01 10:33:00   2.10      16321.0  Australia  Year 2009-2010
+182  C489449     22083     PAPER CHAIN KIT RETRO SPOT       -12 2009-12-01 10:33:00   2.95      16321.0  Australia  Year 2009-2010
+
+of the 22,950 negative-quantity rows, 19,493 have C-prefixed invoices (true cancellations)
+negative-quantity rows WITHOUT C prefix: 3,457  <-- anomalous
+
+==============================================================================
+4. NEGATIVE Price
+==============================================================================
+Price < 0 : 5
+Price == 0: 6,202 (0.58%)
+Price min / max: -53594.36 / 38970.0
+
+negative-price rows (all):
+        Invoice StockCode      Description  Quantity         InvoiceDate     Price  Customer ID         Country    source_sheet
+179403  A506401         B  Adjust bad debt         1 2010-04-29 13:36:00 -53594.36          NaN  United Kingdom  Year 2009-2010
+276274  A516228         B  Adjust bad debt         1 2010-07-19 11:24:00 -44031.79          NaN  United Kingdom  Year 2009-2010
+403472  A528059         B  Adjust bad debt         1 2010-10-20 12:04:00 -38925.87          NaN  United Kingdom  Year 2009-2010
+825444  A563186         B  Adjust bad debt         1 2011-08-12 14:51:00 -11062.06          NaN  United Kingdom  Year 2010-2011
+825445  A563187         B  Adjust bad debt         1 2011-08-12 14:52:00 -11062.06          NaN  United Kingdom  Year 2010-2011
+
+top StockCodes for Price == 0 rows:
+StockCode
+46000M    18
+22501     18
+79321     17
+21116     16
+22423     16
+23084     16
+46000S    15
+22734     15
+22139     14
+35965     14
+Name: count, dtype: int64
+
+==============================================================================
+5. INVOICE PATTERNS
+==============================================================================
+first-character distribution of Invoice:
+Invoice
+5    939382
+4    108489
+C     19494
+A         6
+Name: count, dtype: int64
+
+'C' (cancellations): 19,494  (1.83%)
+'A' (adjustments)  : 6  (0.00%)
+numeric            : 1,047,871
+
+A-prefixed rows:
+        Invoice StockCode      Description  Quantity         InvoiceDate     Price  Customer ID         Country    source_sheet
+179403  A506401         B  Adjust bad debt         1 2010-04-29 13:36:00 -53594.36          NaN  United Kingdom  Year 2009-2010
+276274  A516228         B  Adjust bad debt         1 2010-07-19 11:24:00 -44031.79          NaN  United Kingdom  Year 2009-2010
+403472  A528059         B  Adjust bad debt         1 2010-10-20 12:04:00 -38925.87          NaN  United Kingdom  Year 2009-2010
+825443  A563185         B  Adjust bad debt         1 2011-08-12 14:50:00  11062.06          NaN  United Kingdom  Year 2010-2011
+825444  A563186         B  Adjust bad debt         1 2011-08-12 14:51:00 -11062.06          NaN  United Kingdom  Year 2010-2011
+825445  A563187         B  Adjust bad debt         1 2011-08-12 14:52:00 -11062.06          NaN  United Kingdom  Year 2010-2011
+
+==============================================================================
+6. IMPOSSIBLE / SUSPICIOUS VALUES
+==============================================================================
+StockCode admin/non-product candidates (counts):
+StockCode
+POST            2122
+DOT             1446
+M               1421
+15056BL          923
+C2               282
+79323LP          232
+D                177
+18098c           142
+79323GR          123
+72349b           121
+15056n           121
+47566b           116
+S                104
+84970s           103
+BANK CHARGES     102
+85123a           101
+15056bl           93
+84997b            90
+82494l            88
+84997d            86
+84997a            81
+84997c            80
+84509a            75
+47591d            74
+84970l            71
+ADJUST            67
+85049e            64
+72801d            61
+84873a            59
+84510a            59
+Name: count, dtype: int64
+
+rows where admin_like StockCode list matches: 5,808
+rows with lowercase StockCode: 3,471
+
+|Quantity| >= 10,000: 15
+|Price|    >= 1,000 : 250
+revenue < 0 on NON-cancellation rows: 5
+
+==============================================================================
+7. DUPLICATED ROWS
+==============================================================================
+exact duplicates (all cols incl. source_sheet): 12,133
+exact duplicates on source columns only       : 34,335
+duplicates by (Invoice, StockCode, Quantity, Price): 34,339
+
+==============================================================================
+8. DATE / TEMPORAL ANOMALIES
+==============================================================================
+dtype: datetime64[us]
+NaT count: 0
+min: 2009-12-01 07:45:00   max: 2011-12-09 12:50:00
+rows with date > 2012-01-01: 0
+rows with date < 2009-01-01: 0
+
+hour-of-day distribution (top 8):
+InvoiceDate
+6         41
+7       1127
+8      15985
+9      68324
+10     93248
+11    121780
+12    159846
+13    150308
+14    141513
+15    135309
+16     94055
+17     57549
+18     16991
+19      9089
+20      2205
+21         1
+
+day-of-week distribution (0=Mon ... 6=Sun):
+InvoiceDate
+0    189084
+1    196626
+2    185051
+3    203149
+4    153803
+5       402
+6    139256
+
+sheet vs year (should align cleanly):
+InvoiceDate      2009    2010    2011
+source_sheet                         
+Year 2009-2010  45228  480233       0
+Year 2010-2011      0   42481  499429
+
+==============================================================================
+SUMMARY TABLE
+==============================================================================
+                          issue  n_rows    pct                                      note
+            missing_customer_id  243007 22.767        customer-level analysis impossible
+            missing_description    4382  0.411              mostly admin / damaged items
+              quantity_negative   22950  2.150                     returns/cancellations
+                  quantity_zero       0  0.000                                no-op line
+                 price_negative       5  0.000                      adjustments / errors
+                     price_zero    6202  0.581                      free items / samples
+         invoice_cancellation_C   19494  1.826          returns to be modeled separately
+           invoice_adjustment_A       6  0.001                           too few to keep
+      admin_stockcode_blacklist    5808  0.544                               not product
+  stockcode_non_product_pattern   10739  1.006 needs manual review, includes admin codes
+          quantity_abs_ge_10000      15  0.001                                  outliers
+              price_abs_ge_1000     250  0.023                                  outliers
+negative_revenue_no_cancel_flag       5  0.000  data errors not attributable to C prefix
+            duplicate_rows_full   12133  1.137             within-sheet exact duplicates
+     duplicate_rows_source_cols   34335  3.217        includes ~sheet-overlap duplicates
+                    date_is_nat       0  0.000                                          
+     date_out_of_expected_range       0  0.000                                          
+
+wrote E:\680final project\outputs\tables\phase1_diagnostics.csv
